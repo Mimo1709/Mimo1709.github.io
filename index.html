@@ -140,7 +140,7 @@ const PL={bureau:plan(90,-.66,.70,-.64,.36),tableau:plan(0,-.73,.73,-.345,.46),A
 /* ---------- etat ---------- */
 let etape='attente',cam={y:74*R,p:-10*R,f:0},but={y:74*R,p:-10*R},vol=null,libre={y:0,p:0},zo=null,vise=null,neon=0,cible=0,pc=0,pcV=0,allume=false,suite=[],prochain=0,souris=null,tire=null,bouge=0,PCon=false,CVon=false,lueur=0,qui=null;
 const A={v:0,w:0,c:0,L:'A'},B={v:0,w:0,c:0,L:'B'};let suitePC=[],torche={x:.5,y:.5,k:0};
-const asp=()=>innerWidth/innerHeight,fovV=()=>{const a=asp();return a>=1.1?Math.min(60*R,2*Math.atan(Math.tan(39*R)/a)):lim(74*R,0,2*Math.atan(1.0/Math.max(a,.42)))};
+const asp=()=>innerWidth/innerHeight,fovV=()=>{const a=asp();return a>=1.1?Math.max(Math.min(60*R,2*Math.atan(Math.tan(39*R)/a)),/* ecrans larges : tout le tableau en hauteur */a>1.78?Math.min(49*R,2*Math.atan(Math.tan(52*R)/a)):0):lim(74*R,0,2*Math.atan(1.0/Math.max(a,.42)))};
 const maxP=f=>Math.max(2*R,48*R-f/2);
 const VUE={gauche:()=>[(asp()<1.1?93:87)*R,-13*R],face:()=>asp()<1.1?[19*R,3*R]:[0,.5*R],droite:()=>[-90*R,-9*R]};
 function voler(y,p,f,ms,fin){vol={y0:cam.y,p0:cam.p,f0:cam.f,y,p,f,t:0,ms:calme?1:ms,fin}}
